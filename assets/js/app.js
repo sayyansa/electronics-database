@@ -94,6 +94,7 @@
       var markets = (p.markets || []).map(function (m) { return '<span class="badge badge-market">' + (m === 'IN' ? 'India' : 'International') + '</span>'; }).join(' ');
       var checked = state.compare.indexOf(p.id) !== -1 ? 'checked' : '';
       return '<article class="product-card">' +
+        (p.image ? '<img class="p-img" src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">' : '') +
         '<span class="p-brand">' + esc(brand ? brand.name : '') + '</span>' +
         '<h3><a href="product.html?slug=' + encodeURIComponent(p.slug) + '">' + esc(p.name) + '</a></h3>' +
         '<span class="p-meta">' + (p.screenSizeInch ? p.screenSizeInch + '-inch · ' : '') + esc(p.launchYear || '') + '</span>' +
