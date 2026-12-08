@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ElectroDB — Universal Electronics Product Database</title>
+<meta name="description" content="Search and compare mobiles, smartphones, tablets, laptops, MacBooks, TVs, monitors and more. Verified specifications for India and international markets.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">⚡ ElectroDB</a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="index.html#browse">Browse</a>
+      <a href="compare.html">Compare</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Every Electronic Product. One Database.</h1>
+  <p>Mobiles, smartphones, tablets, laptops, MacBooks, TVs, monitors and more — verified specifications for India and the world.</p>
+  <div class="hero-search">
+    <input id="globalSearch" type="search" placeholder="Search products, brands, models… e.g. iPhone 16, Galaxy S24, MacBook Air" autocomplete="off">
+  </div>
+  <div class="market-toggle" role="group" aria-label="Market">
+    <button class="market-btn active" data-market="ALL">🌍 All Markets</button>
+    <button class="market-btn" data-market="IN">🇮🇳 India</button>
+    <button class="market-btn" data-market="INTL">🌐 International</button>
+  </div>
+</section>
+
+<main class="container" id="browse">
+  <h2 class="section-title">Browse by Category</h2>
+  <div id="categoryGrid" class="category-grid"></div>
+
+  <div class="browse-layout">
+    <aside class="filters">
+      <h3>Filters</h3>
+      <label class="filter-label">Category
+        <select id="filterCategory"><option value="">All Categories</option></select>
+      </label>
+      <label class="filter-label">Brand
+        <select id="filterBrand"><option value="">All Brands</option></select>
+      </label>
+      <label class="filter-label">Series
+        <select id="filterSeries"><option value="">All Series</option></select>
+      </label>
+      <label class="filter-label">Screen Size
+        <select id="filterScreen">
+          <option value="">Any Size</option>
+          <option value="0-6">Up to 6 inch (phones)</option>
+          <option value="6-11">6 – 11 inch</option>
+          <option value="11-16">11 – 16 inch</option>
+          <option value="16-32">16 – 32 inch</option>
+          <option value="32-999">Above 32 inch (TVs)</option>
+        </select>
+      </label>
+      <label class="filter-label">Availability
+        <select id="filterAvailability">
+          <option value="">All</option>
+          <option value="available">Available</option>
+          <option value="upcoming">Upcoming</option>
+          <option value="discontinued">Discontinued</option>
+        </select>
+      </label>
+      <button id="clearFilters" class="btn btn-light" type="button">Clear Filters</button>
+      <p class="result-count" id="resultCount"></p>
+    </aside>
+
+    <section class="results">
+      <div id="productGrid" class="product-grid"></div>
+      <p id="noResults" class="no-results" hidden>No products match your filters. Try clearing a filter or searching something else.</p>
+    </section>
+  </div>
+</main>
+
+<div id="compareTray" class="compare-tray" hidden>
+  <span id="compareTrayText"></span>
+  <a class="btn btn-primary" href="compare.html">Compare Now</a>
+  <button class="btn btn-light" id="compareClear" type="button">Clear</button>
+</div>
+
+<footer class="site-footer">
+  <p>ElectroDB — Universal Electronics Product Database. Specifications are added from verified manufacturer information only.</p>
+</footer>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

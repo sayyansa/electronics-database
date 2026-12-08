@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — ElectroDB</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">⚡ ElectroDB</a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="index.html#browse">Browse</a>
+      <a href="compare.html">Compare</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div id="gate" class="gate">
+    <h1>Admin Login</h1>
+    <p style="color:var(--muted)">Enter the admin password to manage the database.</p>
+    <label class="field">Password
+      <input type="password" id="gatePass" placeholder="Admin password">
+    </label>
+    <button class="btn btn-primary" id="gateBtn" type="button" style="width:100%">Open Admin Panel</button>
+    <p id="gateError" style="color:#dc2626" hidden>Wrong password.</p>
+  </div>
+
+  <div id="panel" hidden>
+    <h1 class="section-title">Admin Panel</h1>
+    <div class="notice"><strong>How saving works:</strong> this site runs on static hosting, so edits are kept in this browser as a draft. When you finish, use <strong>Download Data Files</strong> below and commit the files to the GitHub repository (or send them to your developer) — the live site updates from the repository. Never type a specification you have not verified from the manufacturer.</div>
+
+    <div class="admin-grid">
+      <section class="admin-card">
+        <h2 id="productFormTitle">Add Product</h2>
+        <form id="productForm">
+          <input type="hidden" id="pId">
+          <label class="field">Product Name *<input id="pName" required placeholder="e.g. Galaxy S25 Ultra"></label>
+          <label class="field">Brand *<select id="pBrand" required></select></label>
+          <label class="field">Category *<select id="pCategory" required></select></label>
+          <label class="field">Series<select id="pSeries"><option value="">— None —</option></select></label>
+          <label class="field">Model Numbers (comma separated)<input id="pModels" placeholder="e.g. SM-S938B"></label>
+          <label class="field">Screen Size (inch, 0 if none)<input id="pScreen" type="number" step="0.1" min="0" value="0"></label>
+          <label class="field">Launch Year<input id="pYear" type="number" min="1990" max="2100" placeholder="2025"></label>
+          <label class="field">Availability
+            <select id="pAvailability">
+              <option value="available">Available</option>
+              <option value="upcoming">Upcoming</option>
+              <option value="discontinued">Discontinued</option>
+            </select>
+          </label>
+          <label class="field">Markets
+            <span style="display:flex;gap:16px;font-weight:500">
+              <label><input type="checkbox" id="pMarketIN" checked> India</label>
+              <label><input type="checkbox" id="pMarketINTL" checked> International</label>
+            </span>
+          </label>
+          <label class="field">Image URL<input id="pImage" placeholder="https://… (official product image URL)"></label>
+          <label class="field">Highlights (one per line)<textarea id="pHighlights" rows="3"></textarea></label>
+          <label class="field">Specifications (one per line, key: value)<textarea id="pSpecs" rows="5" placeholder="display: 6.9-inch OLED, 120Hz&#10;chipset: Snapdragon 8 Elite"></textarea></label>
+          <label class="field">Variants (one per line, name | RAM | storage)<textarea id="pVariants" rows="3" placeholder="256GB | 12GB | 256GB"></textarea></label>
+          <button class="btn btn-primary" type="submit">Save Product</button>
+          <button class="btn btn-light" type="button" id="productFormReset">Reset</button>
+        </form>
+      </section>
+
+      <section class="admin-card">
+        <h2 id="brandFormTitle">Add Brand</h2>
+        <form id="brandForm">
+          <input type="hidden" id="bId">
+          <label class="field">Brand Name *<input id="bName" required placeholder="e.g. Samsung"></label>
+          <label class="field">Country<input id="bCountry" placeholder="e.g. South Korea"></label>
+          <label class="field">Markets
+            <span style="display:flex;gap:16px;font-weight:500">
+              <label><input type="checkbox" id="bMarketIN" checked> India</label>
+              <label><input type="checkbox" id="bMarketINTL" checked> International</label>
+            </span>
+          </label>
+          <button class="btn btn-primary" type="submit">Save Brand</button>
+          <button class="btn btn-light" type="button" id="brandFormReset">Reset</button>
+        </form>
+
+        <h2 style="margin-top:26px">Import / Export</h2>
+        <label class="field">Import Products from CSV
+          <input type="file" id="csvImport" accept=".csv">
+        </label>
+        <p style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-light btn-sm" id="exportCsv" type="button">Export Products CSV</button>
+          <button class="btn btn-light btn-sm" id="exportBrandsCsv" type="button">Export Brands CSV</button>
+          <a class="btn btn-light btn-sm" href="tools/products-template.csv" download>CSV Template</a>
+        </p>
+        <h2 style="margin-top:20px">Download Data Files (for GitHub)</h2>
+        <p style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" data-dl="products" type="button">products.json</button>
+          <button class="btn btn-primary btn-sm" data-dl="brands" type="button">brands.json</button>
+          <button class="btn btn-primary btn-sm" data-dl="series" type="button">series.json</button>
+          <button class="btn btn-primary btn-sm" data-dl="categories" type="button">categories.json</button>
+        </p>
+        <label class="field">Restore from a data file (products.json / brands.json / series.json / categories.json)
+          <input type="file" id="jsonImport" accept=".json">
+        </label>
+        <button class="btn btn-danger btn-sm" id="discardDraft" type="button">Discard Draft (reload from site data)</button>
+      </section>
+    </div>
+
+    <section class="admin-card" style="margin-top:20px">
+      <h2>Products (<span id="productCount"></span>)</h2>
+      <label class="field">Search products<input id="adminSearch" placeholder="Type to filter the list…"></label>
+      <div class="admin-list"><table id="productTable"></table></div>
+    </section>
+
+    <section class="admin-card" style="margin-top:20px">
+      <h2>Brands (<span id="brandCount"></span>)</h2>
+      <div class="admin-list"><table id="brandTable"></table></div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer"><p>ElectroDB Admin — changes go live after the data files are committed to GitHub.</p></footer>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>
